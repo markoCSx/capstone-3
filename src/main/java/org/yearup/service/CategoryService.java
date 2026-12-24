@@ -1,5 +1,6 @@
 package org.yearup.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
@@ -11,6 +12,7 @@ public class CategoryService
 {
     private final CategoryRepository categoryRepository;
 
+    @Autowired
     public CategoryService(CategoryRepository categoryRepository)
     {
         this.categoryRepository = categoryRepository;
@@ -19,7 +21,7 @@ public class CategoryService
     public List<Category> getAllCategories()
     {
         // get all categories
-        return null;
+        return this.categoryRepository.findAll();
     }
 
     public Category getById(int categoryId)
