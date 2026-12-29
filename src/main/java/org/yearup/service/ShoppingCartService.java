@@ -84,4 +84,9 @@ public class ShoppingCartService
         }
         return null;
     }
+
+    public ShoppingCart deleteShoppingCart (int userId) {
+        this.shoppingCartRepository.deleteAll(this.shoppingCartRepository.findByUserId(userId));
+        return getByUserId(userId);
+    }
 }
