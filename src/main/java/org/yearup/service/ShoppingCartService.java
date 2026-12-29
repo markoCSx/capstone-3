@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
+import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
@@ -40,21 +41,33 @@ public class ShoppingCartService
     }
 
     // add additional methods here
-    @Transactional
+    //@Transactional
     public ShoppingCart addToCart(int userId, int productId) {
-        Optional<CartItem> existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (existingItem.isPresent()){
-            existingItem.get().setQuantity(existingItem.get().getQuantity() + 1);
-            this.shoppingCartRepository.save(existingItem.get());
+        //Checking for valid product
+        Product product = this.productService.getById(productId);
+        if (product == null) {
+            return null;
+        }
+
+        //Checking item is already in cart to update quantity instead
+        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (existingItem != null){
+            existingItem.setQuantity(existingItem.getQuantity() + 1);
+            this.shoppingCartRepository.save(existingItem);
             return getByUserId(userId);
         }
+
+        //"Creating" the item to add to the table
         CartItem cartItem = new CartItem();
         cartItem.setProductId(productId);
         cartItem.setUserId(userId);
-//        existingItem.ifPresent(item -> {
-//            item.setQuantity(item.getQuantity() + 1);
-//        });
+
         this.shoppingCartRepository.save(cartItem);
         return getByUserId(userId);
+    }
+
+    public ShoppingCart updateShoppingCart (int userId, ShoppingCartItem updatedShoppingCartItem, int productId) {
+        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        return null;
     }
 }
