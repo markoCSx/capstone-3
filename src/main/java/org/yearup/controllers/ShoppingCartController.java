@@ -76,9 +76,10 @@ public class ShoppingCartController
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
+
         ShoppingCart userShoppingCart = this.shoppingCartService.updateShoppingCart(userId, updatedShoppingCartItem, id);
         if(userShoppingCart == null) {
-
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(this.shoppingCartService.getByUserId(userId));
         }
         return ResponseEntity.status(HttpStatus.OK).body(userShoppingCart);
     }
