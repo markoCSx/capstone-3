@@ -30,6 +30,6 @@ Authentication | Profile | Shopping Cart | Order <br>Items
 
 ***
 ***
-<h2 align="center">✨Congratulations✨</h2>
+<h2 align="center">✨Congratulations✨</h2> 
 <h3 align="center">The backend should be up and running!<br><br> ⚠️ DO NOT CLOSE ⚠️ <br><br>👇 Now follow these steps to access the store in your browser! 👇</h3>
 ![openstore](images/openstore.png)
