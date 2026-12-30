@@ -68,21 +68,17 @@ public class ShoppingCartService
 
     public ShoppingCart updateShoppingCart (int userId, ShoppingCartItem updatedShoppingCartItem, int productId) {
         //Checking for valid product
-//        if (updatedShoppingCartItem.getProductId() != productId) {
-//            return null;
-//        }
-//        Product product = this.productService.getById(productId);
-//        if (product == null) {
-//            return null;
-//        }
+        if (this.productService.getById(productId) == null) {
+            return null;
+        }
         //Updating the row's quantity if it exists
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (existingItem != null) {
-            existingItem.setQuantity(updatedShoppingCartItem.getQuantity());
-            this.shoppingCartRepository.save(existingItem);
-            return getByUserId(userId);
+        if (existingItem == null) {
+            return null;
         }
-        return null;
+        existingItem.setQuantity(updatedShoppingCartItem.getQuantity());
+        this.shoppingCartRepository.save(existingItem);
+        return getByUserId(userId);
     }
 
     public ShoppingCart deleteShoppingCart (int userId) {

@@ -31,45 +31,48 @@ public class CategoryService
     public Category getById(int categoryId)
     {
         // get category by id
-        return this.categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + categoryId));
+        return this.categoryRepository.findById(categoryId).orElse(null);
+    }
+
+    boolean nameExists (String categoryName) {
+        return getAllCategories().stream()
+                .anyMatch(c -> c.getName().equalsIgnoreCase(categoryName));
     }
 
     public Category create(Category category)
     {
         // create a new category
-        if (this.categoryRepository.findById(category.getCategoryId()).orElse(null) != null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID was included, perhaps meant to PUT instead of POST");
+        Category categoryById = this.categoryRepository.findById(category.getCategoryId()).orElse(null);
+        if (categoryById != null) {
+            return null;
         }
-
-//        boolean nameExists = this.categoryRepository.existsByName(category.getName());
-//        if (nameExists) {
-//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That name already exists.");
-//        }
-
+        if (nameExists(category.getName())) {
+            return null;
+        }
         return this.categoryRepository.save(category);
     }
 
     public Category update(int categoryId, Category category)
     {
         // update category and return the updated category
-        if (this.categoryRepository.findById(category.getCategoryId()).orElse(null) != null){
-            if (category.getCategoryId() != categoryId){
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "ID was included and does not match URL Path for a PUT");
-            }
+        //Check to see if id came with the body and if it matches the url
+        if (category.getCategoryId() != 0 && category.getCategoryId() != categoryId) {
+            return null;
         }
-
         Category existingCategory = getById(categoryId);
         existingCategory.setName(category.getName());
         existingCategory.setDescription(category.getDescription());
         return this.categoryRepository.save(existingCategory);
     }
 
-    public void delete(int categoryId)
+    public boolean delete(int categoryId)
     {
         // delete category
-       Category deletedCategory = this.categoryRepository.findById(categoryId)
-               .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + categoryId));
+       Category deletedCategory = this.categoryRepository.findById(categoryId).orElse(null);
+       if (deletedCategory == null) {
+           return false;
+       }
        this.categoryRepository.delete(deletedCategory);
+       return true;
     }
 }
