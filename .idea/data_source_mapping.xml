@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/database/create_database_videogamestore.sql" value="2c76425e-79f9-42cb-942e-8fdbe01336b7" />
+    <file url="file://$PROJECT_DIR$/backend/database/create_database_videogamestore.sql" value="e8803e22-3726-48ce-9c99-4005a4007c3b" />
   </component>
 </project>

@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
-    <file url="file://$PROJECT_DIR$/database/create_database_clothingstore.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/database/create_database_easyshop.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/database/create_database_grocerystore.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/database/create_database_recordshop.sql" dialect="GenericSQL" />
-    <file url="file://$PROJECT_DIR$/database/create_database_videogamestore.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/backend/database/create_database_videogamestore.sql" dialect="MySQL" />
   </component>
 </project>
