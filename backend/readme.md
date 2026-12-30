@@ -1,7 +1,7 @@
 ***
 ***
 <h1 align="center">Video Game Store</h1>
-<h3 align="center">Backend</h3>
+<h3 align="center">Backend | Frontend</h3>
 <p align="center"> 
 Authentication | Profile | Shopping Cart | Order <br>Items
 </p>
@@ -30,6 +30,6 @@ Authentication | Profile | Shopping Cart | Order <br>Items
 
 ***
 ***
-<h2 align="center">Congratulations</h2>
-<h3 align="center">The backend should be up and running!<br><br>DO NOT CLOSE<br><br>Now follow these steps to access the store in your browser!</h3>
+<h2 align="center">✨Congratulations✨</h2>
+<h3 align="center">The backend should be up and running!<br><br> ⚠️ DO NOT CLOSE ⚠️ <br><br>👇 Now follow these steps to access the store in your browser! 👇</h3>
 ![openstore](images/openstore.png)
