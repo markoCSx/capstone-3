@@ -52,6 +52,9 @@ public class ProductsController
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
     {
         Product saved = productService.create(product);
+        if (saved == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 

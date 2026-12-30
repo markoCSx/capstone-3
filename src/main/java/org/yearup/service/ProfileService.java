@@ -31,7 +31,7 @@ public class ProfileService
     }
 
     public Profile updateProfile (int userId, Profile updatedProfile) {
-        if (updatedProfile.getUserId() != 0) {
+        if (updatedProfile.getUserId() != 0 && updatedProfile.getUserId() != userId) {
             return null;
         }
         Profile userProfile = getProfile(userId);

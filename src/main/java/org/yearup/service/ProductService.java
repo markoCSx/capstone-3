@@ -43,9 +43,17 @@ public class ProductService
         return productRepository.findById(productId).orElse(null);
     }
 
+    boolean nameExists (String productName) {
+        return this.productRepository.findAll().stream()
+                .anyMatch(c -> c.getName().equalsIgnoreCase(productName));
+    }
+
     public Product create(Product product)
     {
-        product.setProductId(0);
+        if (product.getProductId() != 0 || nameExists(product.getName())) {
+            return null;
+        }
+//        product.setProductId(0);
         return productRepository.save(product);
     }
 
