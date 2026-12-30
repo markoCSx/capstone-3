@@ -31,5 +31,5 @@ Authentication | Profile | Shopping Cart | Order <br>Items
 ***
 ***
 <h2 align="center">Congratulations</h2>
-<h3 align="center">The backend should be up and running!<br><br>DO NOT CLOSE<br><br>Now follow the frontends readme instructions and then you will be able to interact with the store in your browser!</h3>
-![frontenddir](images/frontenddir.png)
+<h3 align="center">The backend should be up and running!<br><br>DO NOT CLOSE<br><br>Now follow these steps to access the store in your browser!</h3>
+![openstore](images/openstore.png)
