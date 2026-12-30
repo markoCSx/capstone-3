@@ -18,7 +18,7 @@ Authentication | Profile | Shopping Cart | Order <br>Items
 ![downloadzip.png](images/downloadzip.png)
 </details>
 <details> 
-<summary>Step 2. Through using IntelliJ open the project from where it was extracted</summary>
+<summary>Step 2. Through using IntelliJ open the project from where it was extracted</summary> 
 
 ![openproject.png](images/openproject.png)
 </details>
