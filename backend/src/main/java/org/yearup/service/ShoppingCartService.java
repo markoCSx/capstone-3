@@ -36,6 +36,8 @@ public class ShoppingCartService
                     if (product.getStock() >= i.getQuantity()){
                         item.setQuantity(i.getQuantity());
                         userShoppingCart.add(item);
+                    } else {
+                        this.shoppingCartRepository.delete(i);
                     }
                 });
         return userShoppingCart;
@@ -61,7 +63,7 @@ public class ShoppingCartService
                 ShoppingCart userShoppingCart = getByUserId(userId);
                 ShoppingCartItem quantityCheck = userShoppingCart.get(productId);
                 Product product = this.productService.getById(productId);
-                if (product.getStock() == 0 || product.getStock() < quantityCheck.getQuantity()) {
+                if (product.getStock() == 0 || product.getStock() <= quantityCheck.getQuantity()) {
                     return true;
                 }
                 return false;
