@@ -59,18 +59,21 @@ public class OrderService {
                     OrderLineItem userOrderLineItem = new OrderLineItem();
                     Product userProduct = item.getProduct();
                     if (userProduct.getStock() != 0) {
-                        if (userProduct.getStock() < item.getQuantity()) {
+                        if (userProduct.getStock() >= item.getQuantity()) {
+                            userOrderLineItem.setQuantity(item.getQuantity());
+                            userProduct.setStock(userProduct.getStock() - item.getQuantity());
+                            this.productService.update(userProduct.getProductId(), userProduct);
                             userOrderLineItem.setDiscount(item.getDiscountPercent());
                             userOrderLineItem.setOrderId(userOrder.getOrderId());
                             userOrderLineItem.setProductId(userProduct.getProductId());
-                            userOrderLineItem.setQuantity(item.getQuantity());
                             userOrderLineItem.setSalesPrice(userProduct.getPrice());
                             if (!userOrderLineItem.getDiscount().equals(BigDecimal.ZERO)) {
                                 userOrderLineItem.setSalesPrice(userProduct.getPrice().multiply(item.getDiscountPercent()));
                             }
+
                             this.orderLineItemRepository.save(userOrderLineItem);
-                            userProduct.setStock(userProduct.getStock() - 1);
-                            this.productService.update(userProduct.getProductId(), userProduct);
+//                            userProduct.setStock(userProduct.getStock() - item.getQuantity());
+//                            this.productService.update(userProduct.getProductId(), userProduct);
                         }
                     }
 
