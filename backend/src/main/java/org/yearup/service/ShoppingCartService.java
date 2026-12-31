@@ -1,7 +1,5 @@
 package org.yearup.service;
 
-import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
@@ -10,7 +8,7 @@ import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
-import java.util.Optional;
+
 
 @Service
 public class ShoppingCartService
@@ -33,25 +31,58 @@ public class ShoppingCartService
         this.shoppingCartRepository.findByUserId(userId)
                 .forEach(i -> {
                     ShoppingCartItem item = new ShoppingCartItem();
-                    item.setProduct(this.productService.getById(i.getProductId()));
-                    item.setQuantity(i.getQuantity());
-                    userShoppingCart.add(item);
+                    Product product = this.productService.getById(i.getProductId());
+                    item.setProduct(product);
+                    if (product.getStock() >= i.getQuantity()){
+                        item.setQuantity(i.getQuantity());
+                        userShoppingCart.add(item);
+                    }
                 });
         return userShoppingCart;
     }
 
-    // add additional methods here
-    //@Transactional
-    public ShoppingCart addToCart(int userId, int productId) {
-        //Checking for valid product
-        Product product = this.productService.getById(productId);
-        if (product == null) {
-            return null;
+    public boolean validation (int userId, int productId, int test) {
+        switch (test) {
+            case 1 -> {
+                Product product = this.productService.getById(productId);
+                if (product == null) {
+                    return true;
+                }
+                return false;
+            }
+            case 2 -> {
+                CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+                if (existingItem != null){
+                    return true;
+                }
+                return false;
+            }
+            case 3 -> {
+                ShoppingCart userShoppingCart = getByUserId(userId);
+                ShoppingCartItem quantityCheck = userShoppingCart.get(productId);
+                Product product = this.productService.getById(productId);
+                if (product.getStock() == 0 || product.getStock() < quantityCheck.getQuantity()) {
+                    return true;
+                }
+                return false;
+            }
+            default -> {
+                return true;
+            }
         }
 
-        //Checking item is already in cart to update quantity instead
-        CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (existingItem != null){
+    }
+    // add additional methods here
+    public ShoppingCart addToCart(int userId, int productId) {
+        //Checking for valid product
+        if (validation(userId, productId, 1)) {
+            return null;
+        }
+        if (validation(userId, productId, 2)) {
+            if (validation(userId, productId, 3)) {
+                return null;
+            }
+            CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
             existingItem.setQuantity(existingItem.getQuantity() + 1);
             this.shoppingCartRepository.save(existingItem);
             return getByUserId(userId);
@@ -68,14 +99,16 @@ public class ShoppingCartService
 
     public ShoppingCart updateShoppingCart (int userId, ShoppingCartItem updatedShoppingCartItem, int productId) {
         //Checking for valid product
-        if (this.productService.getById(productId) == null) {
+        if (validation(userId, productId, 1)) {
             return null;
         }
-        //Updating the row's quantity if it exists
+        if (!validation(userId, productId, 2)) {
+            return null;
+        }
+        if (validation(userId, productId, 3)) {
+            return null;
+        }
         CartItem existingItem = this.shoppingCartRepository.findByUserIdAndProductId(userId, productId);
-        if (existingItem == null) {
-            return null;
-        }
         existingItem.setQuantity(updatedShoppingCartItem.getQuantity());
         this.shoppingCartRepository.save(existingItem);
         return getByUserId(userId);

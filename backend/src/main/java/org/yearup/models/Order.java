@@ -32,7 +32,7 @@ public class Order {
     private String zip;
 
     @Column(name = "shipping_amount")
-    private BigDecimal shippingAmount;
+    private BigDecimal shippingAmount = new BigDecimal("30.0");
 
     public Order() {
 
